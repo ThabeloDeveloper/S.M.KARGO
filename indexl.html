@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.M.KARGO TRANSPORT - Safe School Transport</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #e0e0e0;
+            background-color: #0d1117;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #001a4d 0%, #003d99 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+        }
+        
+        .logo-section img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            padding: 5px;
+        }
+        
+        .logo-section h1 {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #00d4ff;
+        }
+        
+        nav a.active {
+            color: #00d4ff;
+            border-bottom: 2px solid #00d4ff;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        nav {
+            position: relative;
+        }
+        
+        nav.mobile-open ul {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: linear-gradient(135deg, #001a4d 0%, #003d99 100%);
+            gap: 0;
+            padding: 1rem;
+            border-radius: 5px;
+            min-width: 200px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        nav.mobile-open ul li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        nav.mobile-open ul li:last-child {
+            border-bottom: none;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(20,30,60,0.85), rgba(30,50,100,0.85)), 
+                        url('https://images.pexels.com/photos/416978/pexels-photo-416978.jpeg') center/cover;
+            background-attachment: fixed;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-button {
+            background: #00d4ff;
+            color: #001a4d;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: #00b8d4;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #00d4ff;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .card {
+            background: #1c2333;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,212,255,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #2d3748;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,212,255,0.2);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #001a4d 0%, #003d99 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-content h3 {
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-content p {
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+        
+        .features {
+            background: #161b22;
+            border-top: 1px solid #2d3748;
+            border-bottom: 1px solid #2d3748;
+        }
+        
+        .service-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-item span {
+            font-size: 1.8rem;
+        }
+        
+        .service-item h4 {
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+        }
+        
+        .service-item p {
+            color: #b0b0b0;
+        }
+        
+        footer {
+            background: #001a4d;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            header {
+                flex-direction: row;
+                gap: 1rem;
+                padding: 1rem;
+                justify-content: space-between;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero {
+                padding: 4rem 1rem;
+                min-height: 350px;
+            }
+            
+            .container {
+                padding: 2rem 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+                margin-bottom: 2rem;
+            }
+            
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 1.3rem;
+            }
+            
+            .hero p {
+                font-size: 0.9rem;
+            }
+            
+            .cta-button {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-section">
+            <img src="/juju_logo.jpeg" alt="S.M.KARGO Logo">
+            <h1>S.M.KARGO</h1>
+        </div>
+        <nav id="navMenu">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="support.html">Support</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <h2>Safe & Reliable School Transport</h2>
+        <p>Trusted by families for professional student transport services</p>
+    </section>
+    
+    <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="card-image"><img src="/home_back.jpg" alt="School Bus" style="width:100%; height:200px; object-fit: cover;"></div>
+                <div class="card-content">
+                    <h3>School Pickup & Dropoff</h3>
+                    <p>Punctual and safe transport for students to and from school daily.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-image"><img src="/location.jpg" alt="GPS Tracking" style="width:100%; height:200px; object-fit: cover;"></div>
+                <div class="card-content">
+                    <h3>Real-Time Tracking</h3>
+                    <p>Monitor your child's location in real-time with our GPS tracking system.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-image"><img src="/bus_driver.jpg" alt="Professional Driver" style="width:100%; height:200px; object-fit: cover;"></div>
+                <div class="card-content">
+                    <h3>Professional Drivers</h3>
+                    <p>Trained and certified drivers with extensive experience in student transport.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <section class="container features">
+        <h2 class="section-title">Why Choose Us?</h2>
+        <div class="service-item">
+            <span>✅</span>
+            <div>
+                <h4>Safety First</h4>
+                <p>All vehicles are regularly maintained and equipped with safety features.</p>
+            </div>
+        </div>
+        <div class="service-item">
+            <span>⏰</span>
+            <div>
+                <h4>On-Time Delivery</h4>
+                <p>We guarantee punctual pickup and dropoff times every day.</p>
+            </div>
+        </div>
+        <div class="service-item">
+            <span>💬</span>
+            <div>
+                <h4>24/7 Support</h4>
+                <p>Our support team is always available to assist you with any concerns.</p>
+            </div>
+        </div>
+        <div class="service-item">
+            <span>💰</span>
+            <div>
+                <h4>Affordable Rates</h4>
+                <p>Competitive pricing with flexible payment plans available.</p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2026 S.M.KARGO TRANSPORT. All rights reserved.</p>
+        <p>Professional Student Transport Services</p>
+    </footer>
+    
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('navMenu');
+            const hamburger = document.getElementById('hamburger');
+            nav.classList.toggle('mobile-open');
+            hamburger.classList.toggle('active');
+        }
+        
+        // Close menu when a link is clicked
+        const navLinks = document.querySelectorAll('#navMenu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                const nav = document.getElementById('navMenu');
+                const hamburger = document.getElementById('hamburger');
+                nav.classList.remove('mobile-open');
+                hamburger.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - S.M.KARGO TRANSPORT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #e0e0e0;
+            background-color: #0d1117;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #001a4d 0%, #003d99 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+        }
+        
+        .logo-section img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            padding: 5px;
+        }
+        
+        .logo-section h1 {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #00d4ff;
+        }
+        
+        nav a.active {
+            color: #00d4ff;
+            border-bottom: 2px solid #00d4ff;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        nav {
+            position: relative;
+        }
+        
+        nav.mobile-open ul {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: linear-gradient(135deg, #001a4d 0%, #003d99 100%);
+            gap: 0;
+            padding: 1rem;
+            border-radius: 5px;
+            min-width: 200px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        nav.mobile-open ul li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        nav.mobile-open ul li:last-child {
+            border-bottom: none;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(20,30,60,0.85), rgba(30,50,100,0.85)), 
+                        url('https://images.pexels.com/photos/3812517/pexels-photo-3812517.jpeg') center/cover;
+            background-attachment: fixed;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #00d4ff;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+        }
+        
+        .faq-container {
+            background: #1c2333;
+            border: 1px solid #2d3748;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #2d3748;
+            padding: 1.5rem;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-question {
+            color: #00d4ff;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        
+        .faq-question:hover {
+            color: #00b8d4;
+        }
+        
+        .faq-answer {
+            color: #b0b0b0;
+            margin-top: 1rem;
+            line-height: 1.6;
+            display: none;
+        }
+        
+        .faq-answer.active {
+            display: block;
+        }
+        
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .support-card {
+            background: #1c2333;
+            border: 1px solid #2d3748;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .support-card h3 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+        }
+        
+        .support-card p {
+            color: #b0b0b0;
+            margin-bottom: 1rem;
+        }
+        
+        .support-card a {
+            color: #00d4ff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .support-card a:hover {
+            color: #00b8d4;
+        }
+        
+        footer {
+            background: #001a4d;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            header {
+                flex-direction: row;
+                gap: 1rem;
+                padding: 1rem;
+                justify-content: space-between;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero {
+                padding: 4rem 1rem;
+                min-height: 300px;
+            }
+            
+            .container {
+                padding: 2rem 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+                margin-bottom: 2rem;
+            }
+            
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-section">
+            <img src="/juju_logo.jpeg" alt="S.M.KARGO Logo">
+            <h1>S.M.KARGO</h1>
+        </div>
+        <nav id="navMenu">
+            <ul>
+                <li><a href="indexl.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="support.html" class="active">Support</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <h2>Support & Help</h2>
+        <p>We're Here to Help You</p>
+    </section>
+    
+    <div class="container">
+        <h2 class="section-title">Support Options</h2>
+        <div class="support-grid">
+            <div class="support-card">
+                <h3>📞 Call Us</h3>
+                <p>Get immediate assistance from our support team</p>
+                <p><strong>+1 (555) 123-4567</strong></p>
+                <p style="font-size: 0.9rem;">Available 24/7</p>
+            </div>
+            
+            <div class="support-card">
+                <h3>✉️ Email Support</h3>
+                <p>Send us your questions and concerns</p>
+                <p><a href="mailto:support@smkargo.com">support@smkargo.com</a></p>
+                <p style="font-size: 0.9rem;">Response within 2 hours</p>
+            </div>
+            
+            <div class="support-card">
+                <h3>💬 Live Chat</h3>
+                <p>Chat with our support team instantly</p>
+                <p><a href="#contact.html">Start Chat</a></p>
+                <p style="font-size: 0.9rem;">Available during business hours</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How do I enroll my child in S.M.KARGO?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>To enroll your child, simply contact our support team with your preferred route and schedule. We'll help you through the entire enrollment process and get your child started on a safe transportation service.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I track my child's location in real-time?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! All our services include real-time GPS tracking. You can monitor your child's location on our mobile app or web portal anytime during transport.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What is your safety protocol?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We maintain strict safety standards including regular vehicle maintenance, professional driver training, background checks, and comprehensive insurance coverage. Safety is our top priority.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What are your payment options?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We accept multiple payment methods including credit cards, debit cards, bank transfers, and flexible payment plans. Contact us to discuss the option that works best for you.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is there a cancellation policy?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, we have flexible cancellation policies. Contact our support team to discuss your specific situation and we'll work out the best arrangement for you.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 S.M.KARGO TRANSPORT. All rights reserved.</p>
+        <p>Professional Student Transport Services</p>
+    </footer>
+    
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('navMenu');
+            const hamburger = document.getElementById('hamburger');
+            nav.classList.toggle('mobile-open');
+            hamburger.classList.toggle('active');
+        }
+        
+        // Close menu when a link is clicked
+        const navLinks = document.querySelectorAll('#navMenu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                const nav = document.getElementById('navMenu');
+                const hamburger = document.getElementById('hamburger');
+                nav.classList.remove('mobile-open');
+                hamburger.classList.remove('active');
+            });
+        });
+        
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const sign = element.querySelector('span:last-child');
+            
+            if (answer.classList.contains('active')) {
+                answer.classList.remove('active');
+                sign.textContent = '+';
+            } else {
+                // Close all other FAQs
+                document.querySelectorAll('.faq-answer.active').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.querySelectorAll('.faq-question span:last-child').forEach(item => {
+                    item.textContent = '+';
+                });
+                
+                // Open current FAQ
+                answer.classList.add('active');
+                sign.textContent = '−';
+            }
+        }
+    </script>
+</body>
+</html>
